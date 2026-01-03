@@ -1,0 +1,94 @@
+{
+  "project_name": "Facial Emotion Recognition with CNNs",
+  "description": "Implementation of CNN models for facial emotion recognition based on FER2013 dataset",
+  "paper": "An Efficient Approach to Face Emotion Recognition with Convolutional Neural Networks",
+  "authors": "Christian Białek, Andrzej Matiołański, Michał Grega",
+  
+  "dataset": {
+    "name": "FER2013",
+    "total_images": 35887,
+    "image_size": [48, 48],
+    "channels": 1,
+    "num_emotions": 7,
+    "emotions": ["angry", "disgust", "fear", "happy", "neutral", "sad", "surprise"],
+    "split": {
+      "training": 28709,
+      "test": 7178
+    },
+    "training_breakdown": {
+      "angry": 3995,
+      "disgust": 436,
+      "fear": 4097,
+      "happy": 7215,
+      "neutral": 4965,
+      "sad": 4830,
+      "surprise": 3171
+    },
+    "test_breakdown": {
+      "angry": 958,
+      "disgust": 111,
+      "fear": 1024,
+      "happy": 1774,
+      "neutral": 1233,
+      "sad": 1247,
+      "surprise": 831
+    }
+  },
+  
+  "models": {
+    "5layer_cnn": {
+      "name": "5-Layer CNN",
+      "description": "Custom CNN with 5 convolutional blocks",
+      "parameters": 16307207,
+      "expected_accuracy": "0.7366-0.7539",
+      "inference_time": "0.0624s"
+    },
+    "6layer_cnn": {
+      "name": "6-Layer CNN",
+      "description": "Custom CNN with 6 convolutional blocks and GAP",
+      "parameters": 54545399,
+      "expected_accuracy": "0.7577-0.7674",
+      "inference_time": "0.0625s"
+    },
+    "vgg16_transfer": {
+      "name": "VGG16 Transfer Learning",
+      "description": "Pre-trained VGG16 with custom emotion head",
+      "pretrained": true,
+      "expected_accuracy": "0.7202-0.7539",
+      "inference_time": "4.8951s"
+    },
+    "resnet50_transfer": {
+      "name": "ResNet50 Transfer Learning",
+      "description": "Pre-trained ResNet50 with custom emotion head",
+      "pretrained": true,
+      "expected_accuracy": "0.7317-0.7674",
+      "inference_time": "7.9508s"
+    }
+  },
+  
+  "training": {
+    "default_epochs": 100,
+    "default_batch_size": 32,
+    "learning_rate": 0.001,
+    "optimizer": "Adam",
+    "loss_function": "Categorical Crossentropy",
+    "early_stopping_patience": 15,
+    "lr_reduce_patience": 5,
+    "dropout_rate": 0.5
+  },
+  
+  "augmentation": {
+    "rotation_range": 10,
+    "width_shift_range": 0.1,
+    "height_shift_range": 0.1,
+    "horizontal_flip": true,
+    "zoom_range": 0.1
+  },
+  
+  "system_requirements": {
+    "python": "3.7+",
+    "tensorflow": "2.14+",
+    "ram": "4GB minimum",
+    "gpu": "recommended for faster training"
+  }
+}
